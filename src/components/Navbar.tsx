@@ -4,17 +4,17 @@ import { Menu, X } from 'lucide-react';
 const WHATSAPP_URL = 'https://wa.me/5554456 2179';
 
 export default function Navbar() {
-  const [pastHero, setPastHero] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen]         = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > 5);
+    const onScroll = () => setScrolled(window.scrollY > 5);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const textColor   = pastHero ? '#1F2421' : '#FFFFFF';
-  const linkOpacity = pastHero ? '0.72'    : '0.80';
+  const textColor   = scrolled ? '#1F2421' : '#FFFFFF';
+  const linkOpacity = scrolled ? '0.72'    : '0.80';
 
   const links = [
     { label: 'Sobre mí',  href: '#sobre-mi'  },
@@ -23,25 +23,32 @@ export default function Navbar() {
   ];
 
   return (
-    <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50 }}>
-
-      {/* Fondo opaco — fade in al salir del hero, fade out al volver */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        backgroundColor: 'rgba(251,249,246,0.94)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(31,36,33,0.08)',
-        opacity: pastHero ? 1 : 0,
-        transition: 'opacity 0.55s ease',
-        pointerEvents: 'none',
-      }} />
-
-      <nav style={{
-        position: 'relative', zIndex: 1,
-        maxWidth: '1200px', margin: '0 auto', padding: '0 8px',
-        height: '68px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      }}>
+    <header
+      style={{
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
+        /* rgba transparente → opaco: el browser anima background-color de forma nativa */
+        backgroundColor: scrolled
+          ? 'rgba(251,249,246,0.95)'
+          : 'rgba(251,249,246,0)',
+        backdropFilter:       scrolled ? 'blur(12px)' : 'blur(0px)',
+        WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'blur(0px)',
+        borderBottom: scrolled
+          ? '1px solid rgba(31,36,33,0.08)'
+          : '1px solid rgba(31,36,33,0)',
+        transition: [
+          'background-color 0.55s ease',
+          'backdrop-filter 0.55s ease',
+          '-webkit-backdrop-filter 0.55s ease',
+          'border-color 0.55s ease',
+        ].join(', '),
+      }}
+    >
+      <nav
+        style={{
+          maxWidth: '1200px', margin: '0 auto', padding: '0 8px',
+          height: '68px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        }}
+      >
         {/* Logo */}
         <a
           href="#"
@@ -84,23 +91,19 @@ export default function Navbar() {
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontSize: '13px', fontWeight: 500,
-              color: pastHero ? '#FBF9F6' : '#FFFFFF',
-              backgroundColor: pastHero ? '#C05C46' : 'transparent',
-              border: pastHero ? 'none' : '1.5px solid rgba(255,255,255,0.55)',
+              color: '#FFFFFF',
+              backgroundColor: scrolled ? '#C05C46' : 'transparent',
+              border: scrolled ? '1.5px solid transparent' : '1.5px solid rgba(255,255,255,0.55)',
               padding: '8px 20px', borderRadius: '100px',
               textDecoration: 'none',
-              transition: 'all 0.55s ease',
+              transition: 'background-color 0.55s ease, border-color 0.55s ease, transform 0.2s ease',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = '#a84d3a';
-              e.currentTarget.style.borderColor = 'transparent';
-              e.currentTarget.style.color = '#FBF9F6';
               e.currentTarget.style.transform = 'translateY(-1px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = pastHero ? '#C05C46' : 'transparent';
-              e.currentTarget.style.borderColor = pastHero ? 'transparent' : 'rgba(255,255,255,0.55)';
-              e.currentTarget.style.color = '#FFFFFF';
+              e.currentTarget.style.backgroundColor = scrolled ? '#C05C46' : 'transparent';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
@@ -112,7 +115,11 @@ export default function Navbar() {
         <button
           onClick={() => setOpen(!open)}
           className="nav-mobile"
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: textColor, padding: '4px', transition: 'color 0.55s ease' }}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            color: textColor, padding: '4px',
+            transition: 'color 0.55s ease',
+          }}
           aria-label="Menu"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -122,7 +129,6 @@ export default function Navbar() {
       {/* Mobile dropdown */}
       {open && (
         <div className="nav-mobile" style={{
-          position: 'relative', zIndex: 1,
           backgroundColor: '#FBF9F6',
           borderTop: '1px solid rgba(31,36,33,0.07)',
           padding: '16px 24px 24px',
@@ -158,7 +164,7 @@ export default function Navbar() {
       <style>{`
         @media (min-width: 768px) { .nav-mobile  { display: none !important; } }
         @media (max-width: 767px) { .nav-desktop { display: none !important; } }
-        .nav-link::after { background: ${pastHero ? '#C05C46' : 'rgba(255,255,255,0.7)'}; }
+        .nav-link::after { background: ${scrolled ? '#C05C46' : 'rgba(255,255,255,0.7)'}; }
       `}</style>
     </header>
   );
