@@ -21,33 +21,24 @@ export default function About() {
           <div className="about-grid">
 
             {/* LEFT: photo */}
-            <div ref={photoRef} className="reveal-scale" style={{ position: 'relative' }}>
-              {/* Warm container so white photo bg blends with sand section */}
-              <div style={{
-                backgroundColor: '#EDE9E3',
-                borderRadius: '200px 200px 20px 20px',
-                overflow: 'hidden',
-                height: 'clamp(420px, 58vh, 620px)',
-              }}>
-                <img
-                  src="/assets/about.png"
-                  alt="Marlon Tuñón"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center 10%',
-                    display: 'block',
-                    transform: 'scaleX(-1)',
-                  }}
-                />
-              </div>
+            <div ref={photoRef} className="reveal-scale" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+              <img
+                src="/assets/about.png"
+                alt="Marlon Tuñón"
+                style={{
+                  width: '100%',
+                  maxWidth: '420px',
+                  height: 'auto',
+                  display: 'block',
+                  transform: 'scaleX(-1)',
+                }}
+              />
 
-              {/* Badge en oliva — armoniza con la paleta */}
+              {/* Badge en oliva */}
               <div style={{
                 position: 'absolute',
-                bottom: '24px',
-                left: '24px',
+                bottom: '16px',
+                right: '0px',
                 backgroundColor: '#4A5343',
                 color: '#FBF9F6',
                 padding: '12px 20px',
