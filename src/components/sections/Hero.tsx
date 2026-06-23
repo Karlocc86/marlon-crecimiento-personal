@@ -24,7 +24,7 @@ export default function Hero() {
           height: '100%',
           objectFit: 'cover',
           objectPosition: 'center 20%',
-          transform: 'scaleX(-1)',
+          transform: 'scaleX(1)',
         }}
       />
 
@@ -59,7 +59,7 @@ export default function Hero() {
           margin: '0 auto',
           padding: '0 32px',
           width: '100%',
-          paddingTop: '64px',
+          paddingTop: '96px',
         }}
       >
         <div style={{ maxWidth: '620px' }}>
