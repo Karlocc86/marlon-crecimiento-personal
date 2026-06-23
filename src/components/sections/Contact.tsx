@@ -62,7 +62,7 @@ export default function Contact() {
           letterSpacing: '0.15em', color: '#C05C46',
           textTransform: 'uppercase', marginBottom: '20px',
         }}>
-          Trabajemos juntos
+          El primer paso
         </p>
 
         <h2 style={{
@@ -71,7 +71,7 @@ export default function Contact() {
           fontWeight: 400, lineHeight: 1.05,
           color: '#1F2421', margin: '0 0 20px',
         }}>
-          ¿Quieres trabajar conmigo?
+          Tu próxima versión está a un clic.
         </h2>
 
         <p style={{
@@ -80,7 +80,7 @@ export default function Contact() {
           lineHeight: 1.7, color: '#1F2421',
           opacity: 0.62, marginBottom: '44px',
         }}>
-          Me encantará conocer tu historia y explorar cómo puedo ayudarte.
+          Has llegado hasta aquí por una razón. Ahora solo falta dar el primer paso.
         </p>
 
         <a
@@ -112,7 +112,7 @@ export default function Contact() {
           }}
         >
           <WhatsAppIcon />
-          Escríbeme por WhatsApp: 55 4456 2179
+          Comencemos hoy
         </a>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
