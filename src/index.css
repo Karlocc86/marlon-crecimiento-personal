@@ -13,9 +13,8 @@
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ─── Reset ─── */
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -25,7 +24,86 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#root {
+#root { width: 100%; min-height: 100vh; }
+
+/* ─── Keyframes ─── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(192,92,70,0.30); }
+  50%      { box-shadow: 0 4px 32px rgba(192,92,70,0.55); }
+}
+
+/* ─── Hero entrance (fires immediately on page load) ─── */
+.hero-eyebrow { animation: fadeIn    0.55s ease                               both; }
+.hero-h1      { animation: fadeInUp  0.75s 0.15s cubic-bezier(0.22,1,0.36,1) both; }
+.hero-sub     { animation: fadeInUp  0.75s 0.30s cubic-bezier(0.22,1,0.36,1) both; }
+.hero-ctas    { animation: fadeInUp  0.65s 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+.hero-photo   { animation: scaleUp   1.0s  0.10s cubic-bezier(0.22,1,0.36,1) both; }
+.hero-ribbon  { animation: slideInLeft 0.70s 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ─── Scroll-triggered reveals ─── */
+.reveal        { opacity: 0; }
+.reveal-left   { opacity: 0; }
+.reveal-scale  { opacity: 0; }
+
+.reveal.visible       { animation: fadeInUp   0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
+.reveal-left.visible  { animation: slideInLeft 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
+.reveal-scale.visible { animation: scaleUp    0.85s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+/* Stagger delays */
+.d1 { animation-delay: 0.08s; }
+.d2 { animation-delay: 0.18s; }
+.d3 { animation-delay: 0.30s; }
+.d4 { animation-delay: 0.42s; }
+.d5 { animation-delay: 0.55s; }
+
+/* ─── WhatsApp pulse ─── */
+.wa-pulse { animation: waPulse 2.2s ease-in-out infinite; }
+
+/* ─── Navbar link underline ─── */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
   width: 100%;
-  min-height: 100vh;
+  height: 1px;
+  background: #C05C46;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal, .reveal-left, .reveal-scale { opacity: 1; }
 }

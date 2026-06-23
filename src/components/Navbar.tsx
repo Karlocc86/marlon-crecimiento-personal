@@ -20,38 +20,23 @@ export default function Navbar() {
   ];
 
   return (
-    <header
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        backgroundColor: scrolled ? 'rgba(251,249,246,0.92)' : '#FBF9F6',
-        backdropFilter: scrolled ? 'blur(8px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(31,36,33,0.08)' : '1px solid transparent',
-        transition: 'all 0.3s ease',
-      }}
-    >
-      <nav
-        style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 24px',
-          height: '64px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
+    <header style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
+      backgroundColor: scrolled ? 'rgba(251,249,246,0.93)' : '#FBF9F6',
+      backdropFilter: scrolled ? 'blur(10px)' : 'none',
+      borderBottom: scrolled ? '1px solid rgba(31,36,33,0.07)' : '1px solid transparent',
+      transition: 'all 0.35s ease',
+    }}>
+      <nav style={{
+        maxWidth: '1200px', margin: '0 auto', padding: '0 24px',
+        height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      }}>
         <a
           href="#"
           style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: '20px',
-            fontWeight: 500,
-            color: '#1F2421',
-            textDecoration: 'none',
+            fontSize: '20px', fontWeight: 500,
+            color: '#1F2421', textDecoration: 'none',
             letterSpacing: '0.02em',
           }}
         >
@@ -64,17 +49,16 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
+              className="nav-link"
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: '14px',
-                fontWeight: 400,
-                color: '#1F2421',
-                textDecoration: 'none',
-                opacity: 0.75,
+                fontSize: '14px', fontWeight: 400,
+                color: '#1F2421', textDecoration: 'none',
+                opacity: 0.72,
                 transition: 'opacity 0.3s',
               }}
               onMouseEnter={(e) => (e.currentTarget.style.opacity = '1')}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = '0.75')}
+              onMouseLeave={(e) => (e.currentTarget.style.opacity = '0.72')}
             >
               {l.label}
             </a>
@@ -85,17 +69,20 @@ export default function Navbar() {
             rel="noopener noreferrer"
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: '13px',
-              fontWeight: 500,
-              color: '#FBF9F6',
-              backgroundColor: '#C05C46',
-              padding: '8px 20px',
-              borderRadius: '100px',
+              fontSize: '13px', fontWeight: 500,
+              color: '#FBF9F6', backgroundColor: '#C05C46',
+              padding: '8px 20px', borderRadius: '100px',
               textDecoration: 'none',
-              transition: 'background-color 0.3s',
+              transition: 'background-color 0.3s, transform 0.2s',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#a84d3a')}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#C05C46')}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#a84d3a';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#C05C46';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
             WhatsApp
           </a>
@@ -105,13 +92,7 @@ export default function Navbar() {
         <button
           onClick={() => setOpen(!open)}
           className="nav-mobile"
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            color: '#1F2421',
-            padding: '4px',
-          }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1F2421', padding: '4px' }}
           aria-label="Menu"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -120,17 +101,12 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div
-          className="nav-mobile"
-          style={{
-            backgroundColor: '#FBF9F6',
-            borderTop: '1px solid rgba(31,36,33,0.08)',
-            padding: '16px 24px 24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '20px',
-          }}
-        >
+        <div className="nav-mobile" style={{
+          backgroundColor: '#FBF9F6',
+          borderTop: '1px solid rgba(31,36,33,0.07)',
+          padding: '16px 24px 24px',
+          display: 'flex', flexDirection: 'column', gap: '20px',
+        }}>
           {links.map((l) => (
             <a
               key={l.href}
@@ -138,9 +114,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: '16px',
-                color: '#1F2421',
-                textDecoration: 'none',
+                fontSize: '16px', color: '#1F2421', textDecoration: 'none',
               }}
             >
               {l.label}
@@ -152,14 +126,10 @@ export default function Navbar() {
             rel="noopener noreferrer"
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: '14px',
-              fontWeight: 500,
-              color: '#FBF9F6',
-              backgroundColor: '#C05C46',
-              padding: '12px 20px',
-              borderRadius: '100px',
-              textDecoration: 'none',
-              textAlign: 'center',
+              fontSize: '14px', fontWeight: 500,
+              color: '#FBF9F6', backgroundColor: '#C05C46',
+              padding: '12px 20px', borderRadius: '100px',
+              textDecoration: 'none', textAlign: 'center',
             }}
           >
             WhatsApp
@@ -168,12 +138,8 @@ export default function Navbar() {
       )}
 
       <style>{`
-        @media (min-width: 768px) {
-          .nav-mobile { display: none !important; }
-        }
-        @media (max-width: 767px) {
-          .nav-desktop { display: none !important; }
-        }
+        @media (min-width: 768px) { .nav-mobile { display: none !important; } }
+        @media (max-width: 767px) { .nav-desktop { display: none !important; } }
       `}</style>
     </header>
   );
