@@ -50,17 +50,19 @@ export default function Hero() {
         }}
       />
 
-      {/* Content — left-aligned, with top and bottom breathing room */}
+      {/* Content — same container as navbar so logo aligns */}
       <div
         style={{
           position: 'relative',
           zIndex: 1,
           width: '100%',
-          padding: '96px 48px 72px',
+          maxWidth: '1200px',
+          margin: '0 auto',
+          padding: '96px 64px 72px',
           boxSizing: 'border-box',
-          maxWidth: '760px',
         }}
       >
+      <div style={{ maxWidth: '680px' }}>
         {/* Eyebrow */}
         <p
           className="hero-eyebrow"
@@ -179,6 +181,7 @@ export default function Hero() {
           >
             Hablemos por WhatsApp
           </a>
+        </div>
         </div>
       </div>
     </section>
