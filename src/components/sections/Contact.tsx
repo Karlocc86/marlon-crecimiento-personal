@@ -1,14 +1,34 @@
-import { Instagram, Linkedin } from 'lucide-react';
-
 const WHATSAPP_URL = 'https://wa.me/5554456 2179';
+
+function InstagramIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
 
 function SpotifyIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
       <path d="M8 14.5c2.5-1 5.5-.5 7.5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M7.5 11.5c3-1.5 6.5-.5 9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M7 8.5c3.5-1.5 7.5-.5 10.5 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 10v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12 17v-4c0-1.5 1-2 2-2s2 .5 2 2v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="7" cy="7.5" r="1" fill="currentColor" />
+      <path d="M12 10v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -34,9 +54,9 @@ function WhatsAppIcon() {
 
 export default function Contact() {
   const socials = [
-    { Icon: Instagram, href: '#', label: 'Instagram' },
+    { Icon: InstagramIcon, href: '#', label: 'Instagram' },
     { Icon: SpotifyIcon, href: '#', label: 'Spotify' },
-    { Icon: Linkedin, href: '#', label: 'LinkedIn' },
+    { Icon: LinkedinIcon, href: '#', label: 'LinkedIn' },
   ];
 
   return (
@@ -152,7 +172,7 @@ export default function Contact() {
                 e.currentTarget.style.backgroundColor = 'transparent';
               }}
             >
-              <Icon size={18} strokeWidth={1.5} />
+              <Icon />
             </a>
           ))}
         </div>
