@@ -34,7 +34,7 @@ export default function Navbar() {
     >
       <nav
         style={{
-          maxWidth: '1200px', margin: '0 auto', padding: '0 40px',
+          maxWidth: '1200px', margin: '0 auto', padding: '0 24px',
           height: '68px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         }}
       >
