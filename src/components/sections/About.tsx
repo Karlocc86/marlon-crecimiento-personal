@@ -22,32 +22,40 @@ export default function About() {
 
             {/* LEFT: photo */}
             <div ref={photoRef} className="reveal-scale" style={{ position: 'relative' }}>
-              <img
-                src="/assets/marlon-about.jpg"
-                alt="Marlon Tuñón"
-                style={{
-                  width: '100%',
-                  height: 'clamp(420px, 58vh, 620px)',
-                  objectFit: 'cover',
-                  objectPosition: 'center top',
-                  borderRadius: '220px 220px 24px 24px',
-                  display: 'block',
-                  transform: 'scaleX(-1)',
-                }}
-              />
-              {/* Years badge */}
+              {/* Warm container so white photo bg blends with sand section */}
+              <div style={{
+                backgroundColor: '#EDE9E3',
+                borderRadius: '200px 200px 20px 20px',
+                overflow: 'hidden',
+                height: 'clamp(420px, 58vh, 620px)',
+              }}>
+                <img
+                  src="/assets/about.png"
+                  alt="Marlon Tuñón"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center 10%',
+                    display: 'block',
+                    transform: 'scaleX(-1)',
+                  }}
+                />
+              </div>
+
+              {/* Badge en oliva — armoniza con la paleta */}
               <div style={{
                 position: 'absolute',
                 bottom: '24px',
                 left: '24px',
-                backgroundColor: '#C05C46',
+                backgroundColor: '#4A5343',
                 color: '#FBF9F6',
                 padding: '12px 20px',
                 borderRadius: '12px',
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
               }}>
                 <div style={{ fontSize: '28px', fontWeight: 600, lineHeight: 1 }}>+10</div>
-                <div style={{ fontSize: '11px', fontWeight: 400, opacity: 0.85, marginTop: '4px', letterSpacing: '0.05em' }}>
+                <div style={{ fontSize: '11px', fontWeight: 400, opacity: 0.8, marginTop: '4px', letterSpacing: '0.06em' }}>
                   años explorando
                 </div>
               </div>
