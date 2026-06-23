@@ -8,7 +8,7 @@ export default function Navbar() {
   const [open, setOpen]         = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY >= window.innerHeight - 10);
+    const onScroll = () => setPastHero(window.scrollY > 5);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
