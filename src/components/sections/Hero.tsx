@@ -58,7 +58,7 @@ export default function Hero() {
           width: '100%',
           maxWidth: '1200px',
           margin: '0 auto',
-          padding: '96px 64px 72px',
+          padding: '96px 40px 72px',
           boxSizing: 'border-box',
         }}
       >
