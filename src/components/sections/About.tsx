@@ -1,0 +1,139 @@
+export default function About() {
+  return (
+    <section
+      id="sobre-mi"
+      style={{
+        backgroundColor: '#FBF9F6',
+        padding: '120px 0',
+      }}
+    >
+      <div
+        style={{
+          maxWidth: '1200px',
+          margin: '0 auto',
+          padding: '0 24px',
+        }}
+      >
+        <div className="about-grid">
+          {/* LEFT: photo */}
+          <div style={{ position: 'relative' }}>
+            <img
+              src="/assets/marlon-about.jpg"
+              alt="Marlon Tuñón"
+              style={{
+                width: '100%',
+                height: 'clamp(400px, 55vh, 580px)',
+                objectFit: 'cover',
+                objectPosition: 'center top',
+                borderRadius: '200px 200px 24px 24px',
+                display: 'block',
+                transform: 'scaleX(-1)',
+              }}
+            />
+            {/* Years badge */}
+            <div
+              style={{
+                position: 'absolute',
+                bottom: '24px',
+                left: '24px',
+                backgroundColor: '#C05C46',
+                color: '#FBF9F6',
+                padding: '12px 20px',
+                borderRadius: '12px',
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+              }}
+            >
+              <div style={{ fontSize: '28px', fontWeight: 600, lineHeight: 1 }}>+10</div>
+              <div style={{ fontSize: '11px', fontWeight: 400, opacity: 0.85, marginTop: '4px', letterSpacing: '0.05em' }}>
+                años explorando
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT: text */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              paddingLeft: '48px',
+            }}
+            className="about-text-col"
+          >
+            <p
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: '11px',
+                fontWeight: 500,
+                letterSpacing: '0.15em',
+                color: '#C05C46',
+                textTransform: 'uppercase',
+                marginBottom: '16px',
+              }}
+            >
+              ¿Quién soy?
+            </p>
+
+            <h2
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontSize: 'clamp(36px, 4vw, 56px)',
+                fontWeight: 400,
+                lineHeight: 1.1,
+                color: '#1F2421',
+                margin: '0 0 28px',
+              }}
+            >
+              No vendo soluciones rápidas. Construyo sistemas que perduran.
+            </h2>
+
+            <p
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: '15px',
+                fontWeight: 300,
+                lineHeight: 1.8,
+                color: '#1F2421',
+                opacity: 0.75,
+                marginBottom: '16px',
+              }}
+            >
+              Soy una persona profundamente curiosa y apasionada por el potencial humano. Durante más de 10 años he explorado la educación, el movimiento funcional y los hábitos conscientes.
+            </p>
+            <p
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: '15px',
+                fontWeight: 300,
+                lineHeight: 1.8,
+                color: '#1F2421',
+                opacity: 0.75,
+              }}
+            >
+              Mi propósito no es darte soluciones rápidas, sino ayudarte a construir el sistema que te permita vivir con{' '}
+              <strong style={{ fontWeight: 500, opacity: 1, color: '#1F2421' }}>claridad y propósito</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+          align-items: center;
+        }
+        @media (max-width: 900px) {
+          .about-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+          }
+          .about-text-col {
+            padding-left: 0 !important;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
