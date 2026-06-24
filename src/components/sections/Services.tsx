@@ -83,7 +83,7 @@ export default function Services() {
           </div>
 
           <div ref={gridRef} className="services-grid">
-            {pillars.map(({ Icon, title, category, description, tags, iconBg, iconColor, delay }, idx) => (
+            {pillars.map(({ Icon, title, category, description, iconBg, iconColor, delay }) => (
               <div
                 key={title}
                 className={`reveal ${delay}`}
@@ -99,8 +99,7 @@ export default function Services() {
                   gap: '28px',
                   width: '100%',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
+                /* No hover animations per user request */
               >
                 {/* Left: photo / image */}
                 <div style={{
@@ -112,7 +111,7 @@ export default function Services() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.6)',
+                  boxShadow: 'none',
                   flexShrink: 0,
                 }}>
                   {title === 'Aula Viva' ? (

@@ -23,17 +23,7 @@ function SpotifyIcon() {
   );
 }
 
-function LinkedinIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M7 10v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M12 17v-4c0-1.5 1-2 2-2s2 .5 2 2v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="7" cy="7.5" r="1" fill="currentColor" />
-      <path d="M12 10v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
+// LinkedIn icon removed (not used)
 
 function TikTokIcon() {
   return (
