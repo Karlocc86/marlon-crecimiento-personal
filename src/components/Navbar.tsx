@@ -1,7 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
-const WHATSAPP_URL = 'https://wa.me/5554456 2179';
+const WHATSAPP_URL = 'https://wa.me/5215544562179';
+const INSTAGRAM_URL = 'https://www.instagram.com/marlon_tunon/';
+
+function InstagramIconSmall() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +37,6 @@ export default function Navbar() {
     <header
       style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
-        /* rgba transparente → opaco: el browser anima background-color de forma nativa */
         backgroundColor: scrolled
           ? 'rgba(251,249,246,0.95)'
           : 'rgba(251,249,246,0)',
@@ -83,6 +93,23 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            style={{
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              width: '40px', height: '40px', borderRadius: '10px',
+              border: '1px solid rgba(31,36,33,0.08)', color: textColor, textDecoration: 'none',
+              transition: 'transform 0.15s ease, background-color 0.15s ease'
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
+          >
+            <InstagramIconSmall />
+          </a>
 
           <a
             href={WHATSAPP_URL}
@@ -145,9 +172,19 @@ export default function Navbar() {
             </a>
           ))}
           <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1F2421', textDecoration: 'none' }}
+          >
+            <InstagramIconSmall /> Instagram
+          </a>
+          <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontSize: '14px', fontWeight: 500,

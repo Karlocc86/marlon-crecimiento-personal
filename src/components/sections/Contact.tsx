@@ -1,6 +1,6 @@
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
-const WHATSAPP_URL = 'https://wa.me/5554456 2179';
+const WHATSAPP_URL = 'https://wa.me/5215544562179';
 
 function InstagramIcon() {
   return (
@@ -35,6 +35,14 @@ function LinkedinIcon() {
   );
 }
 
+function TikTokIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 8v9a3 3 0 1 0 3-3V8h3.5a5 5 0 1 0 0-2H12v2.5A3.5 3.5 0 1 1 9 14V8z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function WhatsAppIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -48,9 +56,9 @@ export default function Contact() {
   const ref = useScrollReveal<HTMLDivElement>();
 
   const socials = [
-    { Icon: InstagramIcon, href: '#', label: 'Instagram' },
+    { Icon: InstagramIcon, href: 'https://www.instagram.com/marlon_tunon/', label: 'Instagram' },
     { Icon: SpotifyIcon, href: '#', label: 'Spotify' },
-    { Icon: LinkedinIcon, href: '#', label: 'LinkedIn' },
+    { Icon: TikTokIcon, href: 'https://www.tiktok.com/@marlon_tunon', label: 'TikTok' },
   ];
 
   return (

@@ -1,39 +1,7 @@
 import { useState, useRef } from 'react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
-function BrandIllustration() {
-  return (
-    <svg
-      viewBox="0 0 400 300"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{ width: '100%', maxWidth: '380px' }}
-    >
-      <rect width="400" height="300" rx="16" fill="#1a1f1c" />
-      <polyline
-        points="40,240 100,180 160,210 220,140 280,160 340,80"
-        stroke="white"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-        opacity="0.7"
-      />
-      <line x1="40" y1="248" x2="360" y2="248" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-      <circle cx="300" cy="100" r="36" stroke="#C05C46" strokeWidth="2" fill="none" opacity="0.8" />
-      <circle cx="300" cy="100" r="24" fill="#C05C46" opacity="0.9" />
-      <line x1="300" y1="58" x2="300" y2="48" stroke="#C05C46" strokeWidth="2" opacity="0.5" />
-      <line x1="338" y1="100" x2="348" y2="100" stroke="#C05C46" strokeWidth="2" opacity="0.5" />
-      <line x1="262" y1="100" x2="252" y2="100" stroke="#C05C46" strokeWidth="2" opacity="0.5" />
-      <line x1="326" y1="74" x2="333" y2="67" stroke="#C05C46" strokeWidth="2" opacity="0.5" />
-      {[80, 160, 240, 320].map((x) =>
-        [80, 160, 240].map((y) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.5" fill="rgba(255,255,255,0.1)" />
-        ))
-      )}
-    </svg>
-  );
-}
+// Illustration replaced by stepbystep.png per user request
 
 export default function Community() {
   const [email, setEmail] = useState('');
@@ -200,9 +168,9 @@ export default function Community() {
             )}
           </div>
 
-          {/* RIGHT: illustration */}
+          {/* RIGHT: illustration (now a photo) */}
           <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center' }} className="community-illustration">
-            <BrandIllustration />
+            <img src="/assets/stepbystep.png" alt="Step by step" style={{ width: '100%', maxWidth: 420, height: 'auto', display: 'block' }} />
           </div>
         </div>
       </div>

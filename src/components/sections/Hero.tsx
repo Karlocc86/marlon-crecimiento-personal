@@ -1,4 +1,4 @@
-const WHATSAPP_URL = 'https://wa.me/5554456 2179';
+const WHATSAPP_URL = 'https://wa.me/55544562179';
 
 export default function Hero() {
   return (
